@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HAON-AR HUD</string>
+    <string name="notification_listener_label">HAON-AR 알림 전달</string>
+    <string name="note_preview_desc">안경에 보낼 노트 128x64 미리보기</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- up arrow -->
+    <path
+        android:fillColor="#00E5A0"
+        android:pathData="M54,20 L76,46 L62,46 L62,66 L46,66 L46,46 L32,46 Z" />
+    <!-- HUD glasses lenses -->
+    <path
+        android:fillColor="#00E5A0"
+        android:pathData="M22,73 L50,73 L50,84 L22,84 Z" />
+    <path
+        android:fillColor="#00E5A0"
+        android:pathData="M58,73 L86,73 L86,84 L58,84 Z" />
+</vector>

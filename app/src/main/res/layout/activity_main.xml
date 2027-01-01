@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="28dp">
+
+        <!-- ============ HEADER ============ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.04"
+            android:text="HAON-AR HUD"
+            android:textColor="@color/text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="ESP32-C3 SuperMini · 0.96인치 OLED 글래스 컴패니언"
+            android:textColor="@color/text_dim"
+            android:textSize="12sp" />
+
+        <!-- ============ 1. LINK ============ -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="1 · 안경 연결 (BLE)" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_chip"
+                android:letterSpacing="0.06"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:text="● DISCONNECTED"
+                android:textColor="@color/text_dim"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatusDetail"
+                style="@style/DimText"
+                android:layout_marginTop="8dp"
+                android:text="ESP32-C3 전원을 켜면 자동으로 찾아요" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnConnect"
+                    style="@style/Btn"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="안경 연결하기" />
+
+                <Button
+                    android:id="@+id/btnTest"
+                    style="@style/BtnOutline"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="테스트 MSG" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvFindState"
+                style="@style/DimText"
+                android:layout_marginTop="10dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="안경 버튼(GPIO 3)을 1.2초 이상 길게 누르면 이 폰이 울려요 (폰 찾기)" />
+        </LinearLayout>
+
+        <!-- ============ 2. NOTIFICATIONS ============ -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="2 · 알림 자동 전달" />
+
+            <TextView
+                android:id="@+id/tvListenerStatus"
+                style="@style/DimText"
+                android:layout_marginTop="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/amber"
+                android:text="알림 접근: 확인 중…" />
+
+            <Button
+                android:id="@+id/btnListenerSettings"
+                style="@style/BtnOutline"
+                android:layout_width="match_parent"
+                android:layout_marginTop="6dp"
+                android:text="알림 접근 설정" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swForward"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="알림 자동 전송 (안경으로 보내기)"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swImportant"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="중요 알림만 (높은 우선순위 + 강조 키워드)"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etKeywords"
+                style="@style/Field"
+                android:layout_marginTop="8dp"
+                android:hint="강조 키워드 (쉼표로 구분)"
+                android:importantForAutofill="no"
+                android:inputType="text" />
+
+            <CheckBox
+                android:id="@+id/cbAllApps"
+                style="@style/CheckRow"
+                android:layout_marginTop="6dp"
+                android:text="모든 앱 알림 받기" />
+
+            <CheckBox
+                android:id="@+id/cbPickle"
+                style="@style/CheckRow"
+                android:text="Pickle (블럭시)" />
+
+            <CheckBox
+                android:id="@+id/cbKakao"
+                style="@style/CheckRow"
+                android:text="KakaoTalk" />
+
+            <CheckBox
+                android:id="@+id/cbMaps"
+                style="@style/CheckRow"
+                android:text="지도 (네이버 · 카카오 · Tmap · 구글)" />
+
+            <TextView
+                style="@style/DimText"
+                android:layout_marginTop="8dp"
+                android:text="⚠ 안경의 글자 화면(MSG/NAV)은 영문 대문자·숫자만 표시돼요. 한글 알림은 주요 단어만 영어로 바꿔 보내요 (블럭시→BLOXY, 직진→STRAIGHT, 좌회전→LEFT). 진짜 한글은 아래 '노트'로 128×64 그림 전송!" />
+        </LinearLayout>
+
+        <!-- ============ 3. NAV ============ -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="3 · 길 안내 (NAV)" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnNavU"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="U" />
+
+                <Button
+                    android:id="@+id/btnNavL"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="L" />
+
+                <Button
+                    android:id="@+id/btnNavR"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="R" />
+
+                <Button
+                    android:id="@+id/btnNavUL"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="UL" />
+
+                <Button
+                    android:id="@+id/btnNavUR"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="UR" />
+
+                <Button
+                    android:id="@+id/btnNavUT"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="UT" />
+
+                <Button
+                    android:id="@+id/btnNavARR"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:text="ARR" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etNavDist"
+                    style="@style/Field"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="거리"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:text="50M" />
+
+                <EditText
+                    android:id="@+id/etNavLine"
+                    style="@style/Field"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="2"
+                    android:hint="안내 문구"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:text="STRAIGHT" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/DimText"
+                android:layout_marginTop="6dp"
+                android:text="방향 버튼을 누르면 NAV|방향|거리|문구 가 바로 전송돼요." />
+        </LinearLayout>
+
+        <!-- ============ 4. MSG ============ -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="4 · 메시지 (MSG)" />
+
+            <EditText
+                android:id="@+id/etMsgTag"
+                style="@style/Field"
+                android:layout_marginTop="10dp"
+                android:hint="태그 (예: BLOXY)"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:text="BLOXY" />
+
+            <EditText
+                android:id="@+id/etMsgL1"
+                style="@style/Field"
+                android:layout_marginTop="8dp"
+                android:hint="첫째 줄 (영문/숫자)"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:text="TEST OK" />
+
+            <EditText
+                android:id="@+id/etMsgL2"
+                style="@style/Field"
+                android:layout_marginTop="8dp"
+                android:hint="둘째 줄 (비워도 됨)"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:text="HAON AR!" />
+
+            <Button
+                android:id="@+id/btnMsgSend"
+                style="@style/Btn"
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp"
+                android:text="MSG 보내기" />
+
+            <TextView
+                style="@style/DimText"
+                android:layout_marginTop="12dp"
+                android:text="빠른 프리셋" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPresetRoblox"
+                    style="@style/BtnSmallOutline"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="SAVE ROBLOX!" />
+
+                <Button
+                    android:id="@+id/btnPresetLookUp"
+                    style="@style/BtnSmallOutline"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="LOOK UP!" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPresetBattery"
+                    style="@style/BtnSmallOutline"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="BATTERY LOW" />
+
+                <Button
+                    android:id="@+id/btnPresetCallMom"
+                    style="@style/BtnSmallOutline"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="CALL MOM" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============ 5. CLK ============ -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="5 · 시계 (CLK)" />
+
+            <EditText
+                android:id="@+id/etClkNote"
+                style="@style/Field"
+                android:layout_marginTop="10dp"
+                android:hint="아래 한 줄 메모 (예: HAON AR V2.1)"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:text="HAON AR V2.1" />
+
+            <Button
+                android:id="@+id/btnClkSync"
+                style="@style/Btn"
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp"
+                android:text="폰 시각 보내기 (HH:mm · 날짜)" />
+        </LinearLayout>
+
+        <!-- ============ 6. NOTE (Korean 128x64 frame) ============ -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="6 · 노트 — 한글 고정 메모 (128×64)" />
+
+            <EditText
+                android:id="@+id/etNote"
+                style="@style/FieldMulti"
+                android:layout_marginTop="10dp"
+                android:hint="여기에 한글을 마음껏 써! 예: 엄마한테 6시에 오라고 연락하기"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine" />
+
+            <Button
+                android:id="@+id/btnNoteSend"
+                style="@style/Btn"
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp"
+                android:text="안경에 고정 띄우기 (한글 OK)" />
+
+            <ImageView
+                android:id="@+id/ivNotePreview"
+                android:layout_width="128dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_field"
+                android:contentDescription="@string/note_preview_desc"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                style="@style/DimText"
+                android:layout_marginTop="8dp"
+                android:text="안경의 128×64 OLED에 그대로 그려져서 한글·이모지·굵은 글씨 전부 나와요. 버튼을 한 번 누르면 화면에 고정돼요." />
+        </LinearLayout>
+
+        <!-- ============ 7. SCREEN CONTROL ============ -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="7 · 화면 제어" />
+
+            <TextView
+                style="@style/DimText"
+                android:layout_marginTop="10dp"
+                android:text="MODE — 표시 화면 전환" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnMode0"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="NAV" />
+
+                <Button
+                    android:id="@+id/btnMode1"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="MSG" />
+
+                <Button
+                    android:id="@+id/btnMode2"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="CLK" />
+
+                <Button
+                    android:id="@+id/btnMode3"
+                    style="@style/BtnSmall"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:text="STAT" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="MIRROR (좌우 반전)"
+                    android:textColor="@color/text"
+                    android:textSize="14sp" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swMirror"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="BRIGHT (밝기 1~255)"
+                    android:textColor="@color/text"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvBright"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BRIGHT 255"
+                    android:textColor="@color/mint"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/seekBright"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:max="255"
+                android:min="1"
+                android:progress="255"
+                android:progressTint="@color/mint"
+                android:thumbTint="@color/mint" />
+        </LinearLayout>
+
+        <!-- ============ 8. DEBUG ============ -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="8 · 마지막 전송 패킷" />
+
+            <TextView
+                android:id="@+id/tvLastPacket"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:text="아직 보낸 패킷이 없어요"
+                android:textColor="@color/text"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="HAON-AR-v2.1 · ESP32-C3 SuperMini · BLE 120B 텍스트 + 128×64 프레임"
+            android:textColor="@color/text_dim"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+</ScrollView>
